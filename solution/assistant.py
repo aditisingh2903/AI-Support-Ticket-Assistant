@@ -3,10 +3,18 @@ from time import perf_counter
 import re
 from .retrieval import Retriever, ticket_text, tokens, codes, infer_module, module_scores, out_of_scope, CODE_PATTERN
 
-MODEL="offline-tfidf-trigram-case-retrieval-v1"
+from .advanced_retrieval import AdvancedRetriever
+from .clarity import assess
+from .local_llm import LocalRewriter, RewriteResult
 
-def telemetry(start):
-    return {"latency_ms":round((perf_counter()-start)*1000,3),"input_tokens":0,"output_tokens":0,"cost_usd":0.0,"model":MODEL}
+MODEL="offline-contrastive-retrieval-v2"
+
+def telemetry(start, rewrite=None):
+    rewrite=rewrite or RewriteResult()
+    model=MODEL
+    if rewrite.status!="skipped":
+        model+=f"+ollama:{rewrite.model} ({rewrite.status})"
+    return {"latency_ms":round((perf_counter()-start)*1000,3),"input_tokens":rewrite.input_tokens,"output_tokens":rewrite.output_tokens,"cost_usd":0.0,"model":model}
 
 def public(summary,steps=(),audience="client"):
     return {"summary":summary,"steps":list(steps),"audience":audience}
@@ -16,8 +24,9 @@ def citation(doc,score):
     return {"id":doc.id,"source_type":doc.kind,"relevance":round(score,4),"quote":None}
 
 class Assistant:
-    def __init__(self):
-        self.retriever=Retriever()
+    def __init__(self, llm_mode=None):
+        self.retriever=AdvancedRetriever()
+        self.rewriter=LocalRewriter(llm_mode)
 
     def predict(self,t):
         start=perf_counter()
@@ -29,6 +38,12 @@ class Assistant:
     def _predict(self,t,start):
         text=ticket_text(t)
         all_ranks=self.retriever.search(text)
+        llm_result=RewriteResult()
+        # Adaptive routing: easy/exact-code cases need no model calls.
+        if all_ranks[0][0]<.45 and len(set(tokens(text)))>=4 and not codes(text) and not out_of_scope(text):
+            llm_result=self.rewriter.rewrite(text)
+            if llm_result.query:
+                all_ranks=self.retriever.expand(text,llm_result.query,all_ranks)
         best=all_ranks[0]
         best_score,best_doc,best_exact=best
         module=infer_module(text,t.get("module"))
@@ -39,26 +54,10 @@ class Assistant:
         if not best_doc.scope and best_score>=.40:
             scope=False
         if not scope: module="other"
-        # Completeness is not the same as answerability. Exact errors alone
-        # can be sufficient unless conflicting known causes require detail.
-        informative=set(tokens(CODE_PATTERN.sub("",text)))
-        vague=set("cant cannot unable wrong fail block stop missing sort fix right yesterday today morning please not open send look off see going stuck again thing stuff since check need".split())
-        context=informative-vague
-        specific=len(context)>=5 or (bool(codes(text)) and len(context)>=4)
-        explicit_uncertainty=bool(re.search(r"\b(?:not sure|unsure|no idea|don.t know|do not know|cannot tell|can.t tell|which (?:screen|module|report|order|employee)|no (?:error|details|information)|some (?:issue|problem)|something (?:is )?wrong)\b",text,re.I))
-        # Historical cases marked "after asking" indicate a clarification
-        # was needed. Reuse that signal only when new text lacks the
-        # distinguishing facts recorded in the historical root cause.
-        prior_clarification=best_doc.answer.lower().startswith("after asking")
-        cause_terms=set(tokens(best_doc.record.get("root_cause","")))-vague
-        cause_coverage=len(context & cause_terms)/max(1,len(cause_terms))
-        resembles_unclear=prior_clarification and best_score>=.40 and cause_coverage<.40
-        clear=(specific and not explicit_uncertainty and not resembles_unclear) or not scope
-        # A shared error code with conflicting routes needs symptom context.
         same_code=[d for score,d,match in all_ranks if match]
         conflict=len({d.role=="developer" for d in same_code})>1
-        if conflict and len(context)<5: clear=False
-        missing=[] if clear else ["affected ERP screen or operation","exact observed behaviour or error message","document/reference and steps to reproduce"]
+        alternative=max((s for s,d,e in all_ranks if e and (d.role=="developer")!=(best_doc.role=="developer")),default=0.)
+        clear,missing=assess(text,scope,best_doc,best_score,conflict,max(0.,best_score-alternative))
         rewrite=None if clear else "While using [module/screen] for [operation] on [document/reference], I expected [result] but observed [symptom/error]. This started [when]; reproduction steps: [steps]."
         eligibility={"value":scope,"confidence":round(.9 if not scope else .8 if clear else .6,2),"reason":"Appears to be an ERP support problem." if scope else "Request is outside ordinary ERP troubleshooting and needs human review."}
         p={"ticket_id":t["ticket_id"],"solvable_by_ai":eligibility,"clarity":{"is_clear":clear,"missing_information":missing,"suggested_rewrite":rewrite},"classification":{"module":module},"requires_technical_team":False,"visibility":"direct","solution":None,"technical_solution":None,"citations":[],"similar_ticket_ids":[],"confidence":0.0}
@@ -101,7 +100,7 @@ class Assistant:
                 p["confidence"]=round(min(.29,confidence),4)
         else:
             p["solution"]=public("No suitable knowledge-base answer is available.")
-        p["telemetry"]=telemetry(start)
+        p["telemetry"]=telemetry(start,llm_result)
         return p
 
 def view(pred,role,user=None,assigned_to=None):

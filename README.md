@@ -214,3 +214,72 @@ After independently completing the report from the supplied template, run:
 python validation/validate_submission.py --submission submission/ --predictions predictions.jsonl
 ```
 
+
+## Optional enhancements (v2)
+
+The offline CLI remains the default and needs no model or network access.
+The updated retriever combines the original sparse score with normalized phrase
+and discriminating-token evidence. The additional signals only adjust sources
+that already have retrieval evidence. The clearer ticket checks consider
+specific objects, observed symptoms, contextual details, and competing routes.
+
+### Reproduce the comparison
+
+```bash
+python -m solution.benchmark --stress 100 --out benchmark_results.json
+python -m unittest discover -s tests -v
+```
+
+The comparison uses the original baseline implementation and the updated
+offline implementation on the same practice inputs. Eight extra KB-derived
+paraphrases are test data only. The repeated 100-ticket run measures processing
+latency at the current KB size, not scalability to a larger KB. No benchmark
+or practice gold is loaded by the assistant.
+
+### Optional local LLM query rewriting (Ollama)
+
+Install Ollama for your operating system from https://ollama.com/download.
+Download the small local model:
+
+```bash
+ollama pull qwen2.5:0.5b
+ollama list
+```
+
+Start the Ollama application/server if not already running. The local model
+is called only for weak-retrieval tickets without exact error codes. It
+receives only the incoming ticket text, never the KB or technical fixes.
+The rewrite is validated and used only as bounded additional retrieval
+evidence; application logic handles all visibility and solution output.
+A failed call falls back to offline retrieval and disables further model
+requests in the current batch. No API keys or external services are used.
+
+In Windows PowerShell:
+
+```powershell
+$env:LLM_MODE="ollama"
+$env:OLLAMA_MODEL="qwen2.5:0.5b"
+$env:OLLAMA_TIMEOUT_S="6"
+python -m solution evaluate --gold data/tickets/practice_tickets.json --out ollama_metrics.json --diagnostics ollama_diagnostics.json
+```
+
+On Bash, set variables with `export` rather than `$env:`. Turn optional
+LLM mode off with `$env:LLM_MODE="offline"` (PowerShell).
+Compare the results before choosing which configuration to use for
+submission. The diagnostics list actual token counts, model status, and
+latency. A run with zero successful rewrites is not evidence of model quality.
+
+### Optional read-only MCP interface
+
+```bash
+pip install -r requirements-mcp.txt
+python optional_tests/test_mcp_integration.py
+python -m solution.mcp_server
+```
+
+The server uses MCP over stdio. Configure an MCP client to invoke
+`python -m solution.mcp_server` from this repository (or use the full path
+to the virtual environment's Python). It exposes `analyse_ticket` (client-only
+view) and `search_knowledge` (source metadata only). There is no model-controlled
+developer access in this server; developers still use the authorized CLI view.
+The server's optional dependencies are not required for the main commands.

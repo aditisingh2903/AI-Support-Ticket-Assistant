@@ -1,0 +1,164 @@
+{
+  "baseline": {
+    "practice_metrics": {
+      "solvability_accuracy": 1.0,
+      "clarity_f1": 0.5,
+      "technical_routing_f1": 1.0,
+      "citation_hit_rate": 0.7333,
+      "avg_cost_usd_per_ticket": 0.0
+    },
+    "practice_p95_seconds": 0.004282,
+    "practice_module_accuracy": 0.95,
+    "paraphrase_hits": 7,
+    "paraphrase_total": 8,
+    "paraphrases": [
+      {
+        "text": "The supplier goods received note has an abandoned unposted draft and the purchase order line stays held.",
+        "expected_source": "T-10046",
+        "actual_sources": [
+          "T-10046"
+        ],
+        "hit": true
+      },
+      {
+        "text": "The salary slip displays the incorrect company logo but wage amounts are correct.",
+        "expected_source": "T-10052",
+        "actual_sources": [
+          "T-10052"
+        ],
+        "hit": true
+      },
+      {
+        "text": "Available quantity is low although physical stock is present because a cancelled sales order keeps the reservation.",
+        "expected_source": "T-10006",
+        "actual_sources": [],
+        "hit": false
+      },
+      {
+        "text": "A purchase request is released but the buyer cannot convert it to a purchase order.",
+        "expected_source": "T-10048",
+        "actual_sources": [
+          "T-10048"
+        ],
+        "hit": true
+      },
+      {
+        "text": "Order email goes to the former supplier contact although the buyer confirmed a new address.",
+        "expected_source": "MOD-PROCUREMENT",
+        "actual_sources": [
+          "MOD-PROCUREMENT"
+        ],
+        "hit": true
+      },
+      {
+        "text": "Cash voucher preview truncates the reason text; saved reason is intact.",
+        "expected_source": "MOD-FINANCE",
+        "actual_sources": [
+          "MOD-FINANCE"
+        ],
+        "hit": true
+      },
+      {
+        "text": "Stock value screen is Waiting while another run is ahead of it.",
+        "expected_source": "MOD-INVENTORY",
+        "actual_sources": [
+          "MOD-INVENTORY"
+        ],
+        "hit": true
+      },
+      {
+        "text": "Employee page does not show the published pay slip; user selected the wrong year.",
+        "expected_source": "MOD-HR_PAYROLL",
+        "actual_sources": [
+          "MOD-HR_PAYROLL"
+        ],
+        "hit": true
+      }
+    ],
+    "stress_count": 100,
+    "stress_p95_seconds": 0.003319,
+    "stress_within_15_seconds": 100
+  },
+  "advanced_offline": {
+    "practice_metrics": {
+      "solvability_accuracy": 1.0,
+      "clarity_f1": 0.5,
+      "technical_routing_f1": 1.0,
+      "citation_hit_rate": 0.7333,
+      "avg_cost_usd_per_ticket": 0.0
+    },
+    "practice_p95_seconds": 0.003428,
+    "practice_module_accuracy": 0.95,
+    "paraphrase_hits": 8,
+    "paraphrase_total": 8,
+    "paraphrases": [
+      {
+        "text": "The supplier goods received note has an abandoned unposted draft and the purchase order line stays held.",
+        "expected_source": "T-10046",
+        "actual_sources": [
+          "T-10046"
+        ],
+        "hit": true
+      },
+      {
+        "text": "The salary slip displays the incorrect company logo but wage amounts are correct.",
+        "expected_source": "T-10052",
+        "actual_sources": [
+          "T-10052"
+        ],
+        "hit": true
+      },
+      {
+        "text": "Available quantity is low although physical stock is present because a cancelled sales order keeps the reservation.",
+        "expected_source": "T-10006",
+        "actual_sources": [
+          "T-10006"
+        ],
+        "hit": true
+      },
+      {
+        "text": "A purchase request is released but the buyer cannot convert it to a purchase order.",
+        "expected_source": "T-10048",
+        "actual_sources": [
+          "T-10048"
+        ],
+        "hit": true
+      },
+      {
+        "text": "Order email goes to the former supplier contact although the buyer confirmed a new address.",
+        "expected_source": "MOD-PROCUREMENT",
+        "actual_sources": [
+          "MOD-PROCUREMENT"
+        ],
+        "hit": true
+      },
+      {
+        "text": "Cash voucher preview truncates the reason text; saved reason is intact.",
+        "expected_source": "MOD-FINANCE",
+        "actual_sources": [
+          "MOD-FINANCE"
+        ],
+        "hit": true
+      },
+      {
+        "text": "Stock value screen is Waiting while another run is ahead of it.",
+        "expected_source": "MOD-INVENTORY",
+        "actual_sources": [
+          "MOD-INVENTORY"
+        ],
+        "hit": true
+      },
+      {
+        "text": "Employee page does not show the published pay slip; user selected the wrong year.",
+        "expected_source": "MOD-HR_PAYROLL",
+        "actual_sources": [
+          "MOD-HR_PAYROLL"
+        ],
+        "hit": true
+      }
+    ],
+    "stress_count": 100,
+    "stress_p95_seconds": 0.00313,
+    "stress_within_15_seconds": 100
+  }
+}

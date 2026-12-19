@@ -1,0 +1,2 @@
+# Optional MCP server only; standard CLI needs no dependencies.
+mcp==1.29.0

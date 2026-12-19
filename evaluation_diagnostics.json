@@ -1,7 +1,7 @@
 {
   "python": "3.13.17",
   "platform": "Windows-11-10.0.26300-SP0",
-  "p95_latency_seconds": 0.0024809999999999997,
+  "p95_latency_seconds": 0.005973,
   "within_15_seconds": 20,
   "module_accuracy": 0.95,
   "tickets": [
@@ -26,7 +26,10 @@
           "T-10029"
         ]
       },
-      "latency_ms": 2.1
+      "latency_ms": 3.862,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20002",
@@ -49,7 +52,10 @@
           "T-10038"
         ]
       },
-      "latency_ms": 1.749
+      "latency_ms": 2.851,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20003",
@@ -61,7 +67,7 @@
         "citation_ids": [
           "T-10043"
         ],
-        "confidence": 0.6471
+        "confidence": 0.6691
       },
       "gold": {
         "solvable_by_ai": true,
@@ -72,7 +78,10 @@
           "T-10043"
         ]
       },
-      "latency_ms": 1.801
+      "latency_ms": 3.007,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20004",
@@ -95,7 +104,10 @@
           "T-10053"
         ]
       },
-      "latency_ms": 1.989
+      "latency_ms": 3.135,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20005",
@@ -116,7 +128,10 @@
           "T-10047"
         ]
       },
-      "latency_ms": 2.259
+      "latency_ms": 3.94,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20006",
@@ -128,7 +143,7 @@
         "citation_ids": [
           "MOD-FINANCE"
         ],
-        "confidence": 0.6363
+        "confidence": 0.647
       },
       "gold": {
         "solvable_by_ai": true,
@@ -139,7 +154,10 @@
           "MOD-FINANCE"
         ]
       },
-      "latency_ms": 2.122
+      "latency_ms": 4.223,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20007",
@@ -149,7 +167,7 @@
         "requires_technical_team": false,
         "module": "inventory",
         "citation_ids": [],
-        "confidence": 0.2738
+        "confidence": 0.2741
       },
       "gold": {
         "solvable_by_ai": true,
@@ -160,7 +178,10 @@
           "MOD-INVENTORY"
         ]
       },
-      "latency_ms": 1.982
+      "latency_ms": 3.319,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20008",
@@ -181,7 +202,10 @@
           "MOD-SALES"
         ]
       },
-      "latency_ms": 2.12
+      "latency_ms": 3.1,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20009",
@@ -204,7 +228,10 @@
           "MOD-PROCUREMENT"
         ]
       },
-      "latency_ms": 2.259
+      "latency_ms": 3.566,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20010",
@@ -216,7 +243,7 @@
         "citation_ids": [
           "MOD-HR_PAYROLL"
         ],
-        "confidence": 0.7164
+        "confidence": 0.7263
       },
       "gold": {
         "solvable_by_ai": true,
@@ -227,7 +254,10 @@
           "MOD-HR_PAYROLL"
         ]
       },
-      "latency_ms": 2.006
+      "latency_ms": 5.584,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20011",
@@ -251,7 +281,10 @@
           "MOD-FINANCE"
         ]
       },
-      "latency_ms": 2.327
+      "latency_ms": 5.973,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20012",
@@ -263,7 +296,7 @@
         "citation_ids": [
           "MOD-INVENTORY"
         ],
-        "confidence": 0.4759
+        "confidence": 0.4771
       },
       "gold": {
         "solvable_by_ai": true,
@@ -275,7 +308,10 @@
           "MOD-INVENTORY"
         ]
       },
-      "latency_ms": 2.481
+      "latency_ms": 6.902,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20013",
@@ -287,7 +323,7 @@
         "citation_ids": [
           "T-10042"
         ],
-        "confidence": 0.5152
+        "confidence": 0.5333
       },
       "gold": {
         "solvable_by_ai": true,
@@ -299,7 +335,10 @@
           "MOD-SALES"
         ]
       },
-      "latency_ms": 2.393
+      "latency_ms": 3.542,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20014",
@@ -323,7 +362,10 @@
           "MOD-PROCUREMENT"
         ]
       },
-      "latency_ms": 2.394
+      "latency_ms": 3.447,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20015",
@@ -335,7 +377,7 @@
         "citation_ids": [
           "MOD-HR_PAYROLL"
         ],
-        "confidence": 0.6489
+        "confidence": 0.6559
       },
       "gold": {
         "solvable_by_ai": true,
@@ -347,7 +389,10 @@
           "MOD-HR_PAYROLL"
         ]
       },
-      "latency_ms": 2.189
+      "latency_ms": 3.668,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20016",
@@ -366,7 +411,10 @@
         "module": "other",
         "relevant_source_ids": []
       },
-      "latency_ms": 2.198
+      "latency_ms": 3.282,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20017",
@@ -385,7 +433,10 @@
         "module": "sales",
         "relevant_source_ids": []
       },
-      "latency_ms": 1.897
+      "latency_ms": 3.601,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20018",
@@ -395,7 +446,7 @@
         "requires_technical_team": false,
         "module": "finance",
         "citation_ids": [],
-        "confidence": 0.2253
+        "confidence": 0.2366
       },
       "gold": {
         "solvable_by_ai": true,
@@ -404,7 +455,10 @@
         "module": "finance",
         "relevant_source_ids": []
       },
-      "latency_ms": 2.794
+      "latency_ms": 3.951,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20019",
@@ -414,7 +468,7 @@
         "requires_technical_team": false,
         "module": "inventory",
         "citation_ids": [],
-        "confidence": 0.1996
+        "confidence": 0.2032
       },
       "gold": {
         "solvable_by_ai": true,
@@ -423,7 +477,10 @@
         "module": "inventory",
         "relevant_source_ids": []
       },
-      "latency_ms": 1.947
+      "latency_ms": 4.134,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     },
     {
       "ticket_id": "T-20020",
@@ -432,8 +489,10 @@
         "is_clear": true,
         "requires_technical_team": false,
         "module": "hr_payroll",
-        "citation_ids": [],
-        "confidence": 0.29
+        "citation_ids": [
+          "T-10050"
+        ],
+        "confidence": 0.3356
       },
       "gold": {
         "solvable_by_ai": true,
@@ -442,7 +501,13 @@
         "module": "hr_payroll",
         "relevant_source_ids": []
       },
-      "latency_ms": 1.942
+      "latency_ms": 5.852,
+      "model": "offline-contrastive-retrieval-v2",
+      "input_tokens": 0,
+      "output_tokens": 0
     }
-  ]
+  ],
+  "ollama_used": 0,
+  "ollama_fallback": 0,
+  "ollama_rejected": 0
 }

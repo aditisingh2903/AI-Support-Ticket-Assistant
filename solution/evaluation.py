@@ -39,11 +39,16 @@ def evaluate(path,out,name,diagnostics=None):
     print(json.dumps(data,indent=2))
     print(f"p95 latency (nearest rank): {lat[math.ceil(.95*len(lat))-1]:.6f} s")
     print(f"Within 15 s: {sum(t<=15 for t in lat)}/{len(lat)}")
+    print("Ollama successful rewrites:",sum("(used)" in p["telemetry"]["model"] for p in preds))
+    print("Ollama fallback / rejected:",sum("(fallback)" in p["telemetry"]["model"] or "(rejected)" in p["telemetry"]["model"] for p in preds))
     print(f"Module accuracy (additional diagnostic): {sum(g['module']==p['classification']['module'] for g,p in zip(gold,preds))/len(gold):.4f}")
     if diagnostics:
         rows=[]
         for g,p in zip(gold,preds):
-            rows.append({"ticket_id":p["ticket_id"],"predicted":{"solvable_by_ai":p["solvable_by_ai"]["value"],"is_clear":p["clarity"]["is_clear"],"requires_technical_team":p["requires_technical_team"],"module":p["classification"]["module"],"citation_ids":[c["id"] for c in p["citations"]],"confidence":p["confidence"]},"gold":{k:g[k] for k in ("solvable_by_ai","is_clear","requires_technical_team","module","relevant_source_ids")},"latency_ms":p["telemetry"]["latency_ms"]})
+            rows.append({"ticket_id":p["ticket_id"],"predicted":{"solvable_by_ai":p["solvable_by_ai"]["value"],"is_clear":p["clarity"]["is_clear"],"requires_technical_team":p["requires_technical_team"],"module":p["classification"]["module"],"citation_ids":[c["id"] for c in p["citations"]],"confidence":p["confidence"]},"gold":{k:g[k] for k in ("solvable_by_ai","is_clear","requires_technical_team","module","relevant_source_ids")},"latency_ms":p["telemetry"]["latency_ms"],"model":p["telemetry"]["model"],"input_tokens":p["telemetry"]["input_tokens"],"output_tokens":p["telemetry"]["output_tokens"]})
         diagnostic={"python":platform.python_version(),"platform":platform.platform(),"p95_latency_seconds":lat[math.ceil(.95*len(lat))-1],"within_15_seconds":sum(t<=15 for t in lat),"module_accuracy":sum(g["module"]==p["classification"]["module"] for g,p in zip(gold,preds))/len(gold),"tickets":rows}
+        diagnostic["ollama_used"]=sum("(used)" in p["telemetry"]["model"] for p in preds)
+        diagnostic["ollama_fallback"]=sum("(fallback)" in p["telemetry"]["model"] for p in preds)
+        diagnostic["ollama_rejected"]=sum("(rejected)" in p["telemetry"]["model"] for p in preds)
         Path(diagnostics).write_text(json.dumps(diagnostic,indent=2)+"\n",encoding="utf-8")
     return data

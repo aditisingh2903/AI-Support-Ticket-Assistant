@@ -1,0 +1,1 @@
+"""Offline ERP support assistant."""

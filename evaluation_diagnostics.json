@@ -1,0 +1,448 @@
+{
+  "python": "3.13.17",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "p95_latency_seconds": 0.0024809999999999997,
+  "within_15_seconds": 20,
+  "module_accuracy": 0.95,
+  "tickets": [
+    {
+      "ticket_id": "T-20001",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": false,
+        "requires_technical_team": false,
+        "module": "finance",
+        "citation_ids": [
+          "T-10029"
+        ],
+        "confidence": 0.0
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": false,
+        "requires_technical_team": false,
+        "module": "finance",
+        "relevant_source_ids": [
+          "T-10029"
+        ]
+      },
+      "latency_ms": 2.1
+    },
+    {
+      "ticket_id": "T-20002",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "inventory",
+        "citation_ids": [
+          "T-10038"
+        ],
+        "confidence": 0.95
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "inventory",
+        "relevant_source_ids": [
+          "T-10038"
+        ]
+      },
+      "latency_ms": 1.749
+    },
+    {
+      "ticket_id": "T-20003",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": true,
+        "module": "sales",
+        "citation_ids": [
+          "T-10043"
+        ],
+        "confidence": 0.6471
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": true,
+        "module": "sales",
+        "relevant_source_ids": [
+          "T-10043"
+        ]
+      },
+      "latency_ms": 1.801
+    },
+    {
+      "ticket_id": "T-20004",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": true,
+        "module": "hr_payroll",
+        "citation_ids": [
+          "T-10053"
+        ],
+        "confidence": 0.95
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": false,
+        "requires_technical_team": true,
+        "module": "hr_payroll",
+        "relevant_source_ids": [
+          "T-10053"
+        ]
+      },
+      "latency_ms": 1.989
+    },
+    {
+      "ticket_id": "T-20005",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "procurement",
+        "citation_ids": [],
+        "confidence": 0.29
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": false,
+        "requires_technical_team": false,
+        "module": "procurement",
+        "relevant_source_ids": [
+          "T-10047"
+        ]
+      },
+      "latency_ms": 2.259
+    },
+    {
+      "ticket_id": "T-20006",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "finance",
+        "citation_ids": [
+          "MOD-FINANCE"
+        ],
+        "confidence": 0.6363
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "finance",
+        "relevant_source_ids": [
+          "MOD-FINANCE"
+        ]
+      },
+      "latency_ms": 2.122
+    },
+    {
+      "ticket_id": "T-20007",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "inventory",
+        "citation_ids": [],
+        "confidence": 0.2738
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "inventory",
+        "relevant_source_ids": [
+          "MOD-INVENTORY"
+        ]
+      },
+      "latency_ms": 1.982
+    },
+    {
+      "ticket_id": "T-20008",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": false,
+        "requires_technical_team": false,
+        "module": "sales",
+        "citation_ids": [],
+        "confidence": 0.0
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": false,
+        "requires_technical_team": false,
+        "module": "sales",
+        "relevant_source_ids": [
+          "MOD-SALES"
+        ]
+      },
+      "latency_ms": 2.12
+    },
+    {
+      "ticket_id": "T-20009",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "procurement",
+        "citation_ids": [
+          "T-10009"
+        ],
+        "confidence": 0.95
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "procurement",
+        "relevant_source_ids": [
+          "MOD-PROCUREMENT"
+        ]
+      },
+      "latency_ms": 2.259
+    },
+    {
+      "ticket_id": "T-20010",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "hr_payroll",
+        "citation_ids": [
+          "MOD-HR_PAYROLL"
+        ],
+        "confidence": 0.7164
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "hr_payroll",
+        "relevant_source_ids": [
+          "MOD-HR_PAYROLL"
+        ]
+      },
+      "latency_ms": 2.006
+    },
+    {
+      "ticket_id": "T-20011",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": true,
+        "module": "finance",
+        "citation_ids": [
+          "T-10032"
+        ],
+        "confidence": 0.95
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": true,
+        "module": "finance",
+        "relevant_source_ids": [
+          "T-10032",
+          "MOD-FINANCE"
+        ]
+      },
+      "latency_ms": 2.327
+    },
+    {
+      "ticket_id": "T-20012",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "inventory",
+        "citation_ids": [
+          "MOD-INVENTORY"
+        ],
+        "confidence": 0.4759
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "inventory",
+        "relevant_source_ids": [
+          "T-10035",
+          "MOD-INVENTORY"
+        ]
+      },
+      "latency_ms": 2.481
+    },
+    {
+      "ticket_id": "T-20013",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "sales",
+        "citation_ids": [
+          "T-10042"
+        ],
+        "confidence": 0.5152
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "sales",
+        "relevant_source_ids": [
+          "T-10042",
+          "MOD-SALES"
+        ]
+      },
+      "latency_ms": 2.393
+    },
+    {
+      "ticket_id": "T-20014",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": true,
+        "module": "procurement",
+        "citation_ids": [
+          "T-10049"
+        ],
+        "confidence": 0.95
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": true,
+        "module": "procurement",
+        "relevant_source_ids": [
+          "T-10049",
+          "MOD-PROCUREMENT"
+        ]
+      },
+      "latency_ms": 2.394
+    },
+    {
+      "ticket_id": "T-20015",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "hr_payroll",
+        "citation_ids": [
+          "MOD-HR_PAYROLL"
+        ],
+        "confidence": 0.6489
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": false,
+        "requires_technical_team": false,
+        "module": "hr_payroll",
+        "relevant_source_ids": [
+          "T-10050",
+          "MOD-HR_PAYROLL"
+        ]
+      },
+      "latency_ms": 2.189
+    },
+    {
+      "ticket_id": "T-20016",
+      "predicted": {
+        "solvable_by_ai": false,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "other",
+        "citation_ids": [],
+        "confidence": 0.0
+      },
+      "gold": {
+        "solvable_by_ai": false,
+        "is_clear": false,
+        "requires_technical_team": false,
+        "module": "other",
+        "relevant_source_ids": []
+      },
+      "latency_ms": 2.198
+    },
+    {
+      "ticket_id": "T-20017",
+      "predicted": {
+        "solvable_by_ai": false,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "other",
+        "citation_ids": [],
+        "confidence": 0.0
+      },
+      "gold": {
+        "solvable_by_ai": false,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "sales",
+        "relevant_source_ids": []
+      },
+      "latency_ms": 1.897
+    },
+    {
+      "ticket_id": "T-20018",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "finance",
+        "citation_ids": [],
+        "confidence": 0.2253
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "finance",
+        "relevant_source_ids": []
+      },
+      "latency_ms": 2.794
+    },
+    {
+      "ticket_id": "T-20019",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "inventory",
+        "citation_ids": [],
+        "confidence": 0.1996
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "inventory",
+        "relevant_source_ids": []
+      },
+      "latency_ms": 1.947
+    },
+    {
+      "ticket_id": "T-20020",
+      "predicted": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "hr_payroll",
+        "citation_ids": [],
+        "confidence": 0.29
+      },
+      "gold": {
+        "solvable_by_ai": true,
+        "is_clear": true,
+        "requires_technical_team": false,
+        "module": "hr_payroll",
+        "relevant_source_ids": []
+      },
+      "latency_ms": 1.942
+    }
+  ]
+}
